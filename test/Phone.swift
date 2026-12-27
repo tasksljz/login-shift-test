@@ -72,6 +72,17 @@ final class Phone: XCTestCase {
       }
       return
     }
+    if get("/__steps") == "resume" {
+      // 不关掉，反复切到后台再点图标回来；中途打开 Safari，让系统把应用真正挂起
+      for i in 1...20 {
+        XCUIDevice.shared.press(.home); sleep(1)
+        if i % 2 == 0 { safari.activate(); sleep(i % 4 == 0 ? 20 : 4); XCUIDevice.shared.press(.home); sleep(1) }
+        icon.tap()
+        _ = note.waitForExistence(timeout: 30)
+        mark("back\(i)"); sleep(2); mark("later\(i)")
+      }
+      return
+    }
     drag(0.75, 0.35); mark("up")
     drag(0.35, 0.75); mark("down")
     XCUIDevice.shared.press(.home); sleep(2); web.activate(); sleep(2); mark("back")
