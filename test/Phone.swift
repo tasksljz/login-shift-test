@@ -45,7 +45,7 @@ final class Phone: XCTestCase {
   func testLogin() {
     continueAfterFailure = false
     XCUIDevice.shared.system.open(URL(string: "http://127.0.0.1:8790/")!)
-    XCTAssertTrue(safari.webViews.secureTextFields.firstMatch.waitForExistence(timeout: 90))
+    if !safari.webViews.secureTextFields.firstMatch.waitForExistence(timeout: 240) { shot("no-page"); XCTFail("登录页没有打开"); return }
     sleep(3)
     tap(safari, ["xmark.circle.fill"], wait: 3, must: false)
     sleep(1)
@@ -63,11 +63,16 @@ final class Phone: XCTestCase {
     let add = safari.buttons["Add"]
     for _ in 0..<60 where !(add.exists && add.isEnabled) { usleep(500_000) }
     add.tap()
+    // 机器慢时添加要等很久：先等「添加」面板自己消失，再回主屏幕找图标
+    for _ in 0..<60 where add.exists { usleep(500_000) }
     sleep(3)
+    shot("added")
     XCUIDevice.shared.press(.home)
-    sleep(2)
-    let icon = board.icons["Minimal"]
-    for _ in 0..<3 where !icon.isHittable { board.swipeLeft(); sleep(1) }
+    sleep(3)
+    let icon = board.icons.matching(NSPredicate(format: "label CONTAINS 'Minimal' OR identifier CONTAINS 'Minimal'")).firstMatch
+    for _ in 0..<4 where !(icon.waitForExistence(timeout: 8) && icon.isHittable) { board.swipeLeft(); sleep(1) }
+    shot("home")
+    if !icon.exists { print("ICONS \(board.icons.allElementsBoundByIndex.map { $0.label })"); XCTFail("主屏幕上没有图标"); return }
 
     // 现场随机生成，不打印；替身服务收什么都算登录成功
     let secret = String(UUID().uuidString.lowercased().prefix(12))

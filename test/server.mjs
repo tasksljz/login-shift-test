@@ -15,6 +15,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) 
   let round = null;
   let until = 0;
   let signedIn = false;
+  let opened = false;
   const body = (req) => new Promise((ok) => { const b = []; req.on('data', (d) => b.push(d)).on('end', () => ok(Buffer.concat(b).toString())); });
   const server = createServer(async (req, res) => {
     const { pathname, searchParams } = new URL(req.url, 'http://x');
@@ -42,6 +43,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) 
       }
       return void res.end();
     }
+    if (pathname === '/pages/page-login.js') opened = true;
     if (delay) await new Promise((ok) => setTimeout(ok, delay));
     if (req.method === 'POST' && pathname === '/api/v1/auth/session') { await body(req); signedIn = true; }
     const hit = index[`${signedIn ? 'in' : 'out'} ${req.method} ${pathname}`] ?? index[`any ${req.method} ${pathname}`];
@@ -54,6 +56,6 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) 
     if (pathname === '/api/v1/auth/events') { res.write(read(hit.file)); const t = setInterval(() => res.write(': ping\n\n'), 15_000); res.on('close', () => clearInterval(t)); return; }
     res.end(read(hit.file));
   });
-  return new Promise((ok) => { server.listen(port, '127.0.0.1', () => ok({ rounds, server })); });
+  return new Promise((ok) => { server.listen(port, '127.0.0.1', () => ok({ rounds, server, seen: () => opened })); });
 }
 if (process.argv.includes('--serve')) { await start({ delay: Number(process.env.DELAY ?? 0) }); console.log('READY'); }

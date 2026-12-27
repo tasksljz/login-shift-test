@@ -5,7 +5,7 @@ import { start } from './server.mjs';
 
 const { DELAY = 0, EACH = 25, MINUTES = 40 } = process.env;
 const run = (cmd, args) => new Promise((ok) => { spawn(cmd, args, { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'] }).on('exit', ok); });
-const { rounds } = await start({ delay: Number(DELAY), each: Number(EACH), minutes: Number(MINUTES) });
+const { rounds, seen } = await start({ delay: Number(DELAY), each: Number(EACH), minutes: Number(MINUTES) });
 const { devices } = JSON.parse(execFileSync('xcrun', ['simctl', 'list', 'devices', 'available', '-j'], { encoding: 'utf8' }));
 const phones = Object.entries(devices).filter(([k]) => k.includes('.iOS-')).flatMap(([k, l]) => l.filter((d) => /^iPhone \d+$/.test(d.name)).map((d) => ({ ...d, runtime: k })));
 phones.sort((a, b) => b.runtime.localeCompare(a.runtime, 'en', { numeric: true }) || b.name.localeCompare(a.name, 'en', { numeric: true }));
@@ -16,8 +16,13 @@ await run('xcodegen', ['generate', '--quiet']);
 const common = ['-project', 'Phone.xcodeproj', '-scheme', 'Phone', '-destination', `id=${udid}`, '-derivedDataPath', 'build'];
 let bad = await run('xcodebuild', ['build-for-testing', ...common, '-quiet']);
 if (!bad) {
-  await run('xcrun', ['simctl', 'bootstatus', udid, '-b']);
+  await run('xcrun', ['simctl', 'boot', udid]);
+  execFileSync('xcrun', ['simctl', 'bootstatus', udid], { stdio: 'ignore' });
   await run('xcrun', ['simctl', 'spawn', udid, 'defaults', 'write', 'com.apple.keyboard.preferences', 'DidShowContinuousPathIntroduction', '-bool', 'true']);
+  // 刚启动的模拟器第一次打开 Safari 很慢，先打开一次，等页面真的来要文件
+  await run('xcrun', ['simctl', 'openurl', udid, 'http://127.0.0.1:8790/']);
+  for (let i = 0; i < 180 && !seen(); i += 1) await new Promise((ok) => setTimeout(ok, 1000));
+  console.log(`WARM ${seen()}`);
   bad = await run('xcodebuild', ['test-without-building', ...common, '-resultBundlePath', 'result.xcresult']);
   await run('xcrun', ['xcresulttool', 'export', 'attachments', '--path', 'result.xcresult', '--output-path', 'shots']);
 }

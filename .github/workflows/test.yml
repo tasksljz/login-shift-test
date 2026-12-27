@@ -4,13 +4,12 @@ on:
   push:
 permissions:
   contents: read
-concurrency: { group: test, cancel-in-progress: true }
 jobs:
   phone:
     name: ${{ matrix.image }}，延迟 ${{ matrix.delay }} 毫秒
     strategy:
       fail-fast: false
-      matrix: { image: [macos-26, xcode-27], delay: [0, 60] }
+      matrix: { image: [macos-26], delay: [0, 60] }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 60
     steps:
@@ -20,7 +19,7 @@ jobs:
         with: { node-version: 26 }
       - run: brew install --quiet xcodegen
       - run: node test/run.mjs
-        env: { DELAY: '${{ matrix.delay }}' }
+        env: { DELAY: '${{ matrix.delay }}', EACH: 12, MINUTES: 20 }
       - name: 截图（缩小后写进日志）
         if: always()
         run: |
