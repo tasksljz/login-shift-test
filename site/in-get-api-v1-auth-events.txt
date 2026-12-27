@@ -1,0 +1,3 @@
+event: hello
+data: {"version":"0.1.9","urlState":"param","principal":"fec71d2f-598b-4ddd-ab92-69ae7439a066.a0bdb3554bef13fc"}
+

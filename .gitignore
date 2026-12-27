@@ -1,0 +1,4 @@
+test/build/
+test/shots/
+test/*.xcodeproj/
+test/*.xcresult/

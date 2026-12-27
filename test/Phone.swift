@@ -1,0 +1,109 @@
+// 从主屏幕打开，反复用键盘的换行键登录。每次登录后记下系统看到的滚动位置，再点一次顶栏所在的位置，看网页收到的坐标对不对。
+import XCTest
+
+final class Phone: XCTestCase {
+  let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+  let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+  let web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+
+  func shot(_ name: String) {
+    let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    a.name = name
+    a.lifetime = .keepAlways
+    add(a)
+  }
+  func find(_ app: XCUIApplication, _ name: String) -> XCUIElement? {
+    let named = NSPredicate(format: "label == %@ OR identifier == %@", name, name)
+    for type in [XCUIElement.ElementType.button, .any] {
+      let all = app.descendants(matching: type).matching(named).allElementsBoundByIndex
+      if let e = all.reversed().first(where: { $0.exists && $0.isHittable }) { return e }
+    }
+    return nil
+  }
+  @discardableResult func tap(_ app: XCUIApplication, _ names: [String], wait: Double = 20, must: Bool = true) -> Bool {
+    let end = Date().addingTimeInterval(wait)
+    repeat {
+      for name in names { if let e = find(app, name) { e.tap(); return true } }
+      usleep(400_000)
+    } while Date() < end
+    if must { XCTFail("没有找到 \(names)") }
+    return false
+  }
+  @discardableResult func get(_ path: String, _ v: String = "") -> String {
+    var url = URLComponents(string: "http://127.0.0.1:8790\(path)")!
+    url.queryItems = [URLQueryItem(name: "v", value: v)]
+    var out = ""
+    let done = expectation(description: path)
+    URLSession.shared.dataTask(with: url.url!) { data, _, _ in
+      out = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+      done.fulfill()
+    }.resume()
+    wait(for: [done], timeout: 20)
+    return out
+  }
+
+  func testLogin() {
+    continueAfterFailure = false
+    XCUIDevice.shared.system.open(URL(string: "http://127.0.0.1:8790/")!)
+    XCTAssertTrue(safari.webViews.secureTextFields.firstMatch.waitForExistence(timeout: 90))
+    sleep(3)
+    tap(safari, ["xmark.circle.fill"], wait: 3, must: false)
+    sleep(1)
+    if !tap(safari, ["ShareButton", "Share"], wait: 5, must: false) {
+      tap(safari, ["MoreMenuButton", "More", "PageFormatMenuButton"])
+      tap(safari, ["ShareButton", "Share"])
+    }
+    sleep(2)
+    if !tap(safari, ["Add to Home Screen"], wait: 4, must: false) {
+      if !tap(safari, ["View More", "More"], wait: 3, must: false) { safari.swipeUp() }
+      sleep(1)
+      if !tap(safari, ["Add to Home Screen"], wait: 5, must: false) { safari.swipeUp(); tap(safari, ["Add to Home Screen"]) }
+    }
+    sleep(2)
+    let add = safari.buttons["Add"]
+    for _ in 0..<60 where !(add.exists && add.isEnabled) { usleep(500_000) }
+    add.tap()
+    sleep(3)
+    XCUIDevice.shared.press(.home)
+    sleep(2)
+    let icon = board.icons["Minimal"]
+    for _ in 0..<3 where !icon.isHittable { board.swipeLeft(); sleep(1) }
+
+    // 现场随机生成，不打印；替身服务收什么都算登录成功
+    let secret = String(UUID().uuidString.lowercased().prefix(12))
+    var kept: Set<String> = []
+    var n = 0
+    while true {
+      let variant = get("/__next")
+      if variant == "stop" { break }
+      n += 1
+      icon.tap()
+      let mail = web.textFields.firstMatch
+      let pass = web.secureTextFields.firstMatch
+      guard mail.waitForExistence(timeout: 20) else { shot("no-login-\(n)"); web.terminate(); sleep(2); continue }
+      sleep(1)
+      mail.tap()
+      _ = web.keyboards.firstMatch.waitForExistence(timeout: 5)
+      mail.typeText("test@example.com")
+      pass.tap()
+      usleep(700_000)
+      pass.typeText("\(secret)\n")
+      let note = web.staticTexts.matching(NSPredicate(format: "label CONTAINS '没有可用的功能'")).firstMatch
+      guard note.waitForExistence(timeout: 15) else { shot("no-main-\(n)"); web.terminate(); sleep(2); continue }
+      sleep(2)
+      let ask = tap(web, ["Not Now", "以后"], wait: 0.1, must: false) || tap(board, ["Not Now", "以后"], wait: 0.1, must: false)
+      if ask { sleep(1) }
+      let bars = web.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Vertical scroll bar'")).allElementsBoundByIndex.map { "\($0.value ?? "")" }
+      let off = bars.contains("100%")
+      get("/__native", "{\"bar\":\"\(bars.joined(separator: ","))\",\"textY\":\(Int(note.frame.minY)),\"ask\":\(ask)}")
+      let key = "\(variant)-\(off ? "off" : "ok")"
+      if !kept.contains(key) { kept.insert(key); shot("\(key)-\(n)") }
+      // 状态栏高 62，顶栏在它下面：网页应当收到 y = 30
+      web.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 200, dy: 92)).tap()
+      usleep(600_000)
+      web.terminate()
+      sleep(1)
+    }
+    XCTAssertGreaterThan(n, 10)
+  }
+}

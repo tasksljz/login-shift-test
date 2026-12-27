@@ -1,0 +1,32 @@
+name: iPhone 登录后是否错位
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+concurrency: { group: test, cancel-in-progress: true }
+jobs:
+  phone:
+    name: ${{ matrix.image }}，延迟 ${{ matrix.delay }} 毫秒
+    strategy:
+      fail-fast: false
+      matrix: { image: [macos-26, xcode-27], delay: [0, 60] }
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v6
+        with: { node-version: 26 }
+      - run: brew install --quiet xcodegen
+      - run: node test/run.mjs
+        env: { DELAY: '${{ matrix.delay }}' }
+      - name: 截图（缩小后写进日志）
+        if: always()
+        run: |
+          cd test/shots
+          echo "MANIFEST $(base64 -i manifest.json | tr -d '\n')"
+          for f in *.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 50 "$f" --out small.jpg >/dev/null
+            base64 -i small.jpg | fold -w 4000 | sed "s/^/SHOT $f /"
+          done

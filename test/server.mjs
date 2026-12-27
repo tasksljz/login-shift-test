@@ -1,0 +1,59 @@
+// 替身服务：只回放登录用到的几个接口的固定应答，不含任何真实后端。邮箱和密码随便填，都会登录成功。
+// 换页方式 A = 原样，B = 换页前先等软键盘收起。由测试程序经 /__next 轮流切换。
+import { createServer } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const SITE = join(import.meta.dirname, '..', 'site');
+const read = (name) => readFileSync(join(SITE, name));
+const index = JSON.parse(read('index.json')); // 地址 → { file, type, headers }
+const PROBE = readFileSync(join(import.meta.dirname, 'probe.js'));
+
+export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) {
+  const rounds = [];
+  const tally = new Map();
+  let round = null;
+  let until = 0;
+  let signedIn = false;
+  const body = (req) => new Promise((ok) => { const b = []; req.on('data', (d) => b.push(d)).on('end', () => ok(Buffer.concat(b).toString())); });
+  const server = createServer(async (req, res) => {
+    const { pathname, searchParams } = new URL(req.url, 'http://x');
+    if (pathname === '/__probe.js') return void res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }).end(PROBE);
+    if (pathname === '/__variant') return void res.writeHead(200, { 'cache-control': 'no-store' }).end(round?.variant ?? 'A');
+    if (pathname === '/__next') {
+      until ||= Date.now() + minutes * 60_000;
+      if (Date.now() > until || (tally.get('A') >= each && tally.get('B') >= each)) return void res.end('stop');
+      round = { variant: rounds.length % 2 ? 'B' : 'A', touch: null, native: null, last: null, log: [] };
+      rounds.push(round);
+      signedIn = false;
+      return void res.end(round.variant);
+    }
+    if (pathname === '/__native') {
+      round.native = JSON.parse(searchParams.get('v'));
+      tally.set(round.variant, (tally.get(round.variant) ?? 0) + 1);
+      return void res.end();
+    }
+    if (pathname === '/__probe') {
+      const p = JSON.parse(await body(req));
+      if (round) {
+        round.log.push(p);
+        if (p.touch) round.touch = p;
+        else if (p.now) round.last = p.now;
+      }
+      return void res.end();
+    }
+    if (delay) await new Promise((ok) => setTimeout(ok, delay));
+    if (req.method === 'POST' && pathname === '/api/v1/auth/session') { await body(req); signedIn = true; }
+    const hit = index[`${signedIn ? 'in' : 'out'} ${req.method} ${pathname}`] ?? index[`any ${req.method} ${pathname}`];
+    if (!hit || !existsSync(join(SITE, hit.file))) {
+      if (!pathname.startsWith('/api/')) console.log(`MISSING ${req.method} ${pathname}`);
+      const json = pathname.startsWith('/api/');
+      return void res.writeHead(json ? 200 : 404, { 'content-type': 'application/json' }).end(json ? '{"code":0,"message":"ok","data":null}' : '');
+    }
+    res.writeHead(200, hit.headers);
+    if (pathname === '/api/v1/auth/events') { res.write(read(hit.file)); const t = setInterval(() => res.write(': ping\n\n'), 15_000); res.on('close', () => clearInterval(t)); return; }
+    res.end(read(hit.file));
+  });
+  return new Promise((ok) => { server.listen(port, '127.0.0.1', () => ok({ rounds, server })); });
+}
+if (process.argv.includes('--serve')) { await start({ delay: Number(process.env.DELAY ?? 0) }); console.log('READY'); }

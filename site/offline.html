@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <title>Minimal</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="effkader-themes" content="{&quot;current&quot;:null,&quot;list&quot;:[{&quot;value&quot;:&quot;minimal&quot;,&quot;scheme&quot;:&quot;light&quot;,&quot;labels&quot;:{&quot;zh-Hans&quot;:&quot;极简&quot;,&quot;en&quot;:&quot;Minimal&quot;,&quot;&quot;:&quot;极简&quot;}}]}" />
+  <style>:root { color-scheme: light dark; } @media (prefers-color-scheme: dark) { :root { --effkader-logo: url("/logo-dark.svg"); } } :root[data-theme="minimal"] { color-scheme: light; --effwerk-theme-surface: #ffffff; --effwerk-theme-fill: #f4f4f4; --effwerk-theme-page: #f4f4f4; --effwerk-theme-fill-hover: #f4f4f4; --effwerk-theme-fill-input: #eeeeee; --effwerk-theme-surface-raised: #ffffff; --effwerk-theme-surface-confirm: #ffffff; --effwerk-theme-fill-hover-raised: #f4f4f4; --effwerk-theme-fill-selected-raised: #e5e5e5; --effwerk-theme-fill-selected: #e5e5e5; --effwerk-theme-fill-button: #e5e5e5; --effwerk-theme-fill-button-outline: #ffffff; --effwerk-theme-fill-header: #cacaca; --effwerk-theme-fill-pressed: #cacaca; --effwerk-theme-field: #fcfcfc; --effwerk-theme-scrollbar-thumb: #c4c4c4; --effwerk-theme-scrollbar-thumb-hover: #a8a8a8; --effwerk-theme-border: #dddddd; --effwerk-theme-border-button: #dddddd; --effwerk-theme-border-soft: #e5e5e5; --effwerk-theme-border-input: #999999; --effwerk-theme-border-button-strong: #d2d2d2; --effwerk-theme-border-button-outline: #999999; --effwerk-theme-border-strong: #95989a; --effwerk-theme-border-focus: #444444; --effwerk-theme-text: #444444; --effwerk-theme-text-label: #555555; --effwerk-theme-text-muted: #666666; --effwerk-theme-text-placeholder: #aaaaaa; --effwerk-theme-text-button-outline: #444444; --effwerk-theme-text-on-fill: #ffffff; --effwerk-theme-icon: #777777; --effwerk-theme-green: #00bf5c; --effwerk-theme-red: #ff1010; --effwerk-theme-grey: #8b8b8b; --effwerk-theme-yellow: #eda100; --effwerk-theme-blue: #0083d0; --effwerk-theme-orange: #eb6834; --effwerk-theme-purple: #6250d6; --effwerk-theme-pink: #e87ba4; --effwerk-theme-ink: #2f4156; --effwerk-theme-brand: #0083d0; --effwerk-theme-fill-overlay: #00000050; --effwerk-theme-fill-overlay-strong: #00000080; --effwerk-theme-fill-veil: rgb(0 0 0 / 0.06); --effwerk-theme-shadow: 0 2px 10px rgba(0, 0, 0, 0.16); --effwerk-theme-shadow-page: 0 0 0 1px transparent, 0 2px 10px rgba(0, 0, 0, 0.16); --effwerk-theme-shadow-raised: 0 0 0 1px #d2d2d2, 0 2px 10px rgba(0, 0, 0, 0.16); --effwerk-theme-shadow-floating: 0 0 0 1px #d2d2d2, 0 2px 10px rgba(0, 0, 0, 0.16); --effwerk-theme-shadow-confirm: 0 0 0 1px transparent, 0 10px 32px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12); --effwerk-theme-dim: rgba(0, 0, 0, 0.16); --effwerk-theme-shadow-knob: 0 0 0 1px rgb(0 0 0 / 0.06), 0 0 2px rgb(0 0 0 / 0.12); --effwerk-theme-shade: #000000; --effwerk-theme-scrim: rgba(0, 0, 0, 0.55); --effwerk-input-background: #ffffff; --effwerk-notice-warn: #f0a500; --effwerk-table-divider: #ececec; --effwerk-table-hover: #fafafa; --effwerk-switch-background: #eaeaea; --effwerk-switch-track: #c4c4c4; --effwerk-table-selected: #f4f4f4; --effwerk-thumbs-placeholder: #dddddd; --effwerk-table-head: #ffffff; --effwerk-table-head-text: #444444; --effwerk-table-head-weight: 500; --effwerk-table-head-line: #d2d2d2; --effwerk-table-head-radius: 0px; }</style>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #effkader-edge { display: none; }
+    @supports (-webkit-touch-callout: none) { @media (display-mode: standalone) { #effkader-edge { display: block; position: fixed; top: 0; left: 0; right: 0; height: 11px; background: light-dark(#f4f4f4, #121212); } } }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      background: light-dark(#f4f4f4, #121212); color: light-dark(#333333, #d8d8d8);
+      font-family: "PingFang SC", "Helvetica Neue", Arial, "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    main { box-sizing: border-box; max-width: 480px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center; }
+    img { width: 64px; height: 64px; pointer-events: none; -webkit-touch-callout: none; }
+    h1 { margin: 0; font-size: 20px; font-weight: 500; }
+    p { margin: 0; font-size: 15px; line-height: 1.6; color: light-dark(#666666, #9c9c9c); }
+    button {
+      height: 38px; padding: 0 20px; border: 0; border-radius: 6px;
+      background: light-dark(#333333, #d8d8d8); color: light-dark(#ffffff, #121212); font: inherit; font-size: 14px; cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+  </style>
+</head>
+<body>
+  <div id="effkader-edge" aria-hidden="true"></div>
+  <main>
+    <picture><source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)" /><img src="/logo.svg" alt="" /></picture>
+    <h1 data-text="title">无法连接到服务器</h1>
+    <p data-text="server">服务器暂时不可用。恢复后页面会自动重新打开。</p>
+    <button type="button" data-text="retry">重试</button>
+  </main>
+  <script type="application/json" id="offline-texts">{"lang":"zh-Hans","texts":{"zh-Hans":{"title":"无法连接到服务器","network":"网络已断开。网络恢复后页面会自动重新打开。","server":"服务器暂时不可用。恢复后页面会自动重新打开。","retry":"重试"},"en":{"title":"Cannot connect to the server","network":"The network is disconnected. The page will open again automatically once the connection is back.","server":"The server is temporarily unavailable. The page will open again automatically once it is reachable.","retry":"Retry"}}}</script>
+  <script type="module" src="/offline.js"></script>
+</body>
+</html>

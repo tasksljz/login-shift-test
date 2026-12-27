@@ -1,0 +1,1004 @@
+{
+ "out GET /": {
+  "file": "out-index.html",
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "cache-control": "no-store",
+   "vary": "Cookie",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin",
+   "cross-origin-opener-policy": "same-origin"
+  }
+ },
+ "out GET /icons/pack.js": {
+  "file": "icons/pack-out.js",
+  "headers": {
+   "cache-control": "private, max-age=31536000, immutable",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /swregister.js": {
+  "file": "swregister.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-login.js": {
+  "file": "pages/page-login.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /logo.svg": {
+  "file": "logo.svg",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/svg+xml; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /lit.js": {
+  "file": "lit.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/theme.js": {
+  "file": "components/theme.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/state.js": {
+  "file": "utils/state.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/imagemenu.js": {
+  "file": "utils/imagemenu.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/topedge.js": {
+  "file": "utils/topedge.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/i18n.js": {
+  "file": "utils/i18n.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/theme.js": {
+  "file": "utils/theme.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/lang.js": {
+  "file": "utils/lang.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/iconpack.js": {
+  "file": "utils/iconpack.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/authapi.js": {
+  "file": "pages/authapi.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-input.js": {
+  "file": "components/effwerk-input.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-form.js": {
+  "file": "components/effwerk-form.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/logo.js": {
+  "file": "pages/logo.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/format.js": {
+  "file": "utils/format.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /sw.js": {
+  "file": "sw.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-menu.js": {
+  "file": "components/effwerk-menu.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/pageswitch.js": {
+  "file": "utils/pageswitch.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/format.js": {
+  "file": "components/utils/format.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-icon-button.js": {
+  "file": "components/effwerk-icon-button.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/formControl.js": {
+  "file": "components/utils/formControl.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-icon.js": {
+  "file": "components/effwerk-icon.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/state.js": {
+  "file": "components/utils/state.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-button.js": {
+  "file": "components/effwerk-button.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/i18n.js": {
+  "file": "components/utils/i18n.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/motion.js": {
+  "file": "components/utils/motion.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-scroll.js": {
+  "file": "components/effwerk-scroll.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-popover.js": {
+  "file": "components/effwerk-popover.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-svg.js": {
+  "file": "components/effwerk-svg.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/tooltip.js": {
+  "file": "components/utils/tooltip.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/scrim.js": {
+  "file": "components/utils/scrim.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/focus.js": {
+  "file": "components/utils/focus.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/placement.js": {
+  "file": "components/utils/placement.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /offline.html": {
+  "file": "offline.html",
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin",
+   "cross-origin-opener-policy": "same-origin"
+  }
+ },
+ "any GET /offline.js": {
+  "file": "offline.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /logo-dark.svg": {
+  "file": "logo-dark.svg",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/svg+xml; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /icon-192.png": {
+  "file": "icon-192.png",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/png",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "out GET /api/v1/auth/session": {
+  "file": "out-get-api-v1-auth-session.json",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /favicon.svg": {
+  "file": "favicon.svg",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/svg+xml; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "out POST /api/v1/auth/session": {
+  "file": "out-post-api-v1-auth-session.json",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /api/v1/auth/session": {
+  "file": "in-get-api-v1-auth-session.json",
+  "headers": {
+   "x-system-version": "0.1.9",
+   "x-system-urlstate": "param",
+   "x-system-principal": "fec71d2f-598b-4ddd-ab92-69ae7439a066.a0bdb3554bef13fc",
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main.js": {
+  "file": "pages/page-main.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/api.js": {
+  "file": "service/api.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/events.js": {
+  "file": "service/events.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/loader.js": {
+  "file": "service/loader.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/netstatus.js": {
+  "file": "service/netstatus.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/router.js": {
+  "file": "service/router.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/session.js": {
+  "file": "service/session.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/main-header.js": {
+  "file": "pages/page-main/main-header.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-notice.js": {
+  "file": "components/effwerk-notice.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /service/toast.js": {
+  "file": "service/toast.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/main-content.js": {
+  "file": "pages/page-main/main-content.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/main-placeholder.js": {
+  "file": "pages/page-main/main-placeholder.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /utils/money.js": {
+  "file": "utils/money.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-select.js": {
+  "file": "components/effwerk-select.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-text.js": {
+  "file": "components/effwerk-text.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-progress.js": {
+  "file": "components/effwerk-progress.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/main-avatar.js": {
+  "file": "pages/page-main/main-avatar.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/modal.js": {
+  "file": "components/utils/modal.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/utils/layerFocus.js": {
+  "file": "components/utils/layerFocus.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-round-button.js": {
+  "file": "components/effwerk-round-button.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-copy-button.js": {
+  "file": "components/effwerk-copy-button.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/avatarpalette.js": {
+  "file": "pages/page-main/avatarpalette.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /icons/pack.js": {
+  "file": "icons/pack-in.js",
+  "headers": {
+   "cache-control": "private, max-age=31536000, immutable",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /api/v1/auth/personal": {
+  "file": "in-get-api-v1-auth-personal.json",
+  "headers": {
+   "x-system-version": "0.1.9",
+   "x-system-urlstate": "param",
+   "x-system-principal": "fec71d2f-598b-4ddd-ab92-69ae7439a066.a0bdb3554bef13fc",
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/i18n/zh-Hans.js": {
+  "file": "components/i18n/zh-Hans.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /i18n/zh-Hans.js": {
+  "file": "i18n/zh-Hans.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /api/v1/profile/avatar": {
+  "file": "in-get-api-v1-profile-avatar.json",
+  "headers": {
+   "x-system-version": "0.1.9",
+   "x-system-urlstate": "param",
+   "x-system-principal": "fec71d2f-598b-4ddd-ab92-69ae7439a066.a0bdb3554bef13fc",
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "no-store",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/page-panel.js": {
+  "file": "pages/page-main/page-panel.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /pages/page-main/page-panel/panel-bar.js": {
+  "file": "pages/page-main/page-panel/panel-bar.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-page.js": {
+  "file": "components/effwerk-page.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /api/v1/auth/events": {
+  "file": "in-get-api-v1-auth-events.txt",
+  "headers": {
+   "x-system-version": "0.1.9",
+   "x-system-urlstate": "param",
+   "x-system-principal": "fec71d2f-598b-4ddd-ab92-69ae7439a066.a0bdb3554bef13fc",
+   "content-type": "text/event-stream; charset=utf-8",
+   "cache-control": "no-store",
+   "x-accel-buffering": "no",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-confirm.js": {
+  "file": "components/effwerk-confirm.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /components/effwerk-tabs.js": {
+  "file": "components/effwerk-tabs.js",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "in GET /": {
+  "file": "in-index.html",
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "cache-control": "no-store",
+   "vary": "Cookie",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin",
+   "cross-origin-opener-policy": "same-origin"
+  }
+ },
+ "any GET /manifest.webmanifest": {
+  "file": "manifest.webmanifest",
+  "headers": {
+   "content-type": "application/manifest+json; charset=utf-8",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /apple-touch-icon.png": {
+  "file": "apple-touch-icon.png",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/png",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ },
+ "any GET /icon-512.png": {
+  "file": "icon-512.png",
+  "headers": {
+   "cache-control": "private, no-cache",
+   "content-type": "image/png",
+   "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+   "x-frame-options": "DENY",
+   "x-content-type-options": "nosniff",
+   "referrer-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# xcodegen 的工程描述：一个空应用加一个界面测试，测试操作的是系统自带的 Safari 和主屏幕上的。
+name: Phone
+options: { bundleIdPrefix: test.loginshift, deploymentTarget: { iOS: '18.0' } }
+settings: { CODE_SIGNING_ALLOWED: 'NO', GENERATE_INFOPLIST_FILE: 'YES', SWIFT_VERSION: '5.0' }
+targets:
+  Host: { type: application, platform: iOS, sources: [Host.swift] }
+  Phone: { type: bundle.ui-testing, platform: iOS, sources: [Phone.swift], dependencies: [{ target: Host }], settings: { INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: 'YES' } }
+schemes:
+  Phone: { build: { targets: { Host: all, Phone: all } }, test: { targets: [Phone] } }
