@@ -35,6 +35,7 @@ rounds.forEach((r, i) => {
 });
 // 正常时的位置取多数：文字的纵坐标、网页收到的触摸坐标
 const usual = (list) => { const n = {}; for (const v of list) n[v] = (n[v] ?? 0) + 1; return Number(Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]); };
+rounds.forEach((r, i) => console.log(`UNITS ${i + 1} ${r.variant} ${r.native?.textY} open=${JSON.stringify(r.log.find((l) => l.units)?.units)} end=${JSON.stringify(r.touch?.units)}`));
 const textY = 140; // 没有错位时说明文字的纵坐标
 console.log(`USUAL textY=${textY} touchY=${usual(done.filter((r) => r.touch).map((r) => r.touch.touch[1]))}`);
 for (const v of VARIANTS.split(',')) {

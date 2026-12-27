@@ -1,8 +1,10 @@
 // 替身服务：只回放登录用到的几个接口的固定应答，不含任何真实后端。邮箱和密码随便填，都会登录成功。
-// A = 原样，B = 换页前先等软键盘收起，C、D = 换页后用两种办法让系统的滚动位置重新对上（见 probe.js）。由测试程序经 /__next 轮流切换。
+// A = 原样，B = 换页前先等软键盘收起，C、D = 换页后用两种办法让系统的滚动位置重新对上（见 probe.js）。
+// E = 原页面只把 html、body 的高度从 100svh 改成 100%。P、Q、R、T = 不用框架的极简页面（见 plain.mjs）。由测试程序经 /__next 轮流切换。
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { plain, script } from './plain.mjs';
 
 const SITE = join(import.meta.dirname, '..', 'site');
 const read = (name) => readFileSync(join(SITE, name));
@@ -20,6 +22,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
   const server = createServer(async (req, res) => {
     const { pathname, searchParams } = new URL(req.url, 'http://x');
     if (pathname === '/__probe.js') return void res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }).end(PROBE);
+    if (pathname.startsWith('/__plain-')) return void res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }).end(script(pathname[9]));
     if (pathname === '/__variant') return void res.writeHead(200, { 'cache-control': 'no-store' }).end(round?.variant ?? 'A');
     if (pathname === '/__next') {
       until ||= Date.now() + minutes * 60_000;
@@ -46,6 +49,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
     if (pathname === '/pages/page-login.js') opened = true;
     if (delay) await new Promise((ok) => setTimeout(ok, delay));
     if (req.method === 'POST' && pathname === '/api/v1/auth/session') { await body(req); signedIn = true; }
+    if (pathname === '/' && round && 'PQRT'.includes(round.variant)) return void res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(plain(round.variant));
     const hit = index[`${signedIn ? 'in' : 'out'} ${req.method} ${pathname}`] ?? index[`any ${req.method} ${pathname}`];
     if (!hit || !existsSync(join(SITE, hit.file))) {
       if (!pathname.startsWith('/api/')) console.log(`MISSING ${req.method} ${pathname}`);
