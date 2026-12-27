@@ -6,6 +6,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { plain, script } from './plain.mjs';
 
+// META=default 时给每一页（含装到主屏幕的那一页）加上状态栏样式标签：装的时候就要有才起作用（WebKit 316008）
+const META = process.env.META ? `<meta name="apple-mobile-web-app-status-bar-style" content="${process.env.META}">` : '';
+
 const SITE = join(import.meta.dirname, '..', 'site');
 const read = (name) => readFileSync(join(SITE, name));
 const index = JSON.parse(read('index.json')); // 地址 → { file, type, headers }
@@ -49,7 +52,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
     if (pathname === '/pages/page-login.js') opened = true;
     if (delay) await new Promise((ok) => setTimeout(ok, delay));
     if (req.method === 'POST' && pathname === '/api/v1/auth/session') { await body(req); signedIn = true; }
-    if (pathname === '/' && round && 'PQRT'.includes(round.variant)) return void res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(plain(round.variant));
+    if (pathname === '/' && round && 'PQRT'.includes(round.variant)) return void res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(plain(round.variant).replace('<head>', `<head>${META}`));
     const hit = index[`${signedIn ? 'in' : 'out'} ${req.method} ${pathname}`] ?? index[`any ${req.method} ${pathname}`];
     if (!hit || !existsSync(join(SITE, hit.file))) {
       if (!pathname.startsWith('/api/')) console.log(`MISSING ${req.method} ${pathname}`);
@@ -58,6 +61,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
     }
     res.writeHead(200, hit.headers);
     if (pathname === '/api/v1/auth/events') { res.write(read(hit.file)); const t = setInterval(() => res.write(': ping\n\n'), 15_000); res.on('close', () => clearInterval(t)); return; }
+    if (META && String(hit.headers['content-type']).includes('text/html')) return void res.end(read(hit.file).toString().replace('<head>', `<head>${META}`));
     res.end(read(hit.file));
   });
   return new Promise((ok) => { server.listen(port, '127.0.0.1', () => ok({ rounds, server, seen: () => opened })); });
