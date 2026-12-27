@@ -35,6 +35,7 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
       signedIn = false;
       return void res.end(round.variant);
     }
+    if (pathname === '/__submit') return void res.end(process.env.SUBMIT || 'return');
     if (pathname === '/__steps') return void res.end(process.env.STEPS ? 'yes' : 'no');
     if (pathname === '/__step') { (round.steps ??= []).push(searchParams.get('v')); return void res.end(); }
     if (pathname === '/__native') {

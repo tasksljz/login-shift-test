@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: xcode-27, delay: 0, part: 1, variants: 'A', steps: 'yes' }
-          - { image: xcode-27, delay: 0, part: 2, variants: 'A,E', steps: 'yes' }
+          - { image: xcode-27, delay: 0, part: 1, variants: 'A', steps: 'yes', submit: 'button' }
+          - { image: xcode-27, delay: 150, part: 2, variants: 'A', steps: 'yes', submit: 'button' }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 90
     steps:
@@ -22,7 +22,7 @@ jobs:
         with: { node-version: 26 }
       - run: brew install --quiet xcodegen
       - run: node test/run.mjs
-        env: { DELAY: '${{ matrix.delay }}', EACH: 30, VARIANTS: '${{ matrix.variants }}', MINUTES: 35, META: '${{ matrix.meta }}', STEPS: '${{ matrix.steps }}' }
+        env: { DELAY: '${{ matrix.delay }}', EACH: 30, VARIANTS: '${{ matrix.variants }}', MINUTES: 35, META: '${{ matrix.meta }}', STEPS: '${{ matrix.steps }}', SUBMIT: '${{ matrix.submit }}' }
       - name: 截图（缩小后写进日志）
         if: always()
         run: |

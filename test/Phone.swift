@@ -129,7 +129,11 @@ final class Phone: XCTestCase {
       mail.typeText("test@example.com")
       pass.tap()
       usleep(700_000)
-      pass.typeText("\(secret)\n")
+      if get("/__submit") == "button" {
+        // 键盘开着时直接点「登录」按钮，不按换行键
+        pass.typeText(secret)
+        web.buttons.matching(NSPredicate(format: "label IN {'Sign in', '登录'}")).firstMatch.tap()
+      } else { pass.typeText("\(secret)\n") }
       let note = web.staticTexts.matching(NSPredicate(format: "label CONTAINS '没有可用的功能'")).firstMatch
       guard note.waitForExistence(timeout: 45) else { shot("no-main-\(n)"); web.terminate(); sleep(2); continue }
       sleep(2)
