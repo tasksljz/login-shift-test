@@ -54,10 +54,12 @@ final class Phone: XCTestCase {
     sleep(3)
     tap(safari, ["xmark.circle.fill"], wait: 3, must: false)
     sleep(1)
-    if !tap(safari, ["ShareButton", "Share"], wait: 5, must: false) {
-      tap(safari, ["MoreMenuButton", "More", "PageFormatMenuButton"])
-      tap(safari, ["ShareButton", "Share"])
+    var sharing = false
+    for _ in 0..<4 where !sharing {
+      sharing = tap(safari, ["ShareButton", "Share"], wait: 8, must: false)
+      if !sharing { tap(safari, ["MoreMenuButton", "More", "PageFormatMenuButton"], wait: 10, must: false); sleep(2) }
     }
+    if !sharing { shot("no-share"); XCTFail("没有找到共享按钮"); return }
     sleep(2)
     if !tap(safari, ["Add to Home Screen"], wait: 4, must: false) {
       if !tap(safari, ["View More", "More"], wait: 3, must: false) { safari.swipeUp() }
@@ -93,8 +95,11 @@ final class Phone: XCTestCase {
       let pass = web.secureTextFields.firstMatch
       guard mail.waitForExistence(timeout: 90) else { shot("no-login-\(n)"); web.terminate(); sleep(2); continue }
       sleep(1)
-      mail.tap()
-      _ = web.keyboards.firstMatch.waitForExistence(timeout: 5)
+      // 机器慢时第一下可能没点上：键盘没出来就再点
+      var typing = false
+      for _ in 0..<5 where !typing { mail.tap(); typing = web.keyboards.firstMatch.waitForExistence(timeout: 6) }
+      guard typing else { shot("no-keyboard-\(n)"); web.terminate(); sleep(2); continue }
+      usleep(500_000)
       mail.typeText("test@example.com")
       pass.tap()
       usleep(700_000)

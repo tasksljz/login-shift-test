@@ -11,8 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: macos-26, delay: 0, part: 1, variants: 'A', meta: default }
-          - { image: macos-26, delay: 0, part: 2, variants: 'P', meta: default }
+          - { image: macos-26, delay: 0, part: 1, variants: 'P,Q,R,T' }
+          - { image: macos-26, delay: 0, part: 2, variants: 'P,Q,R,T' }
+          - { image: macos-26, delay: 0, part: 3, variants: 'P', meta: default }
+          - { image: macos-26, delay: 0, part: 4, variants: 'A', meta: default }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 60
     steps:
