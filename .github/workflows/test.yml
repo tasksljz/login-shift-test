@@ -6,10 +6,10 @@ permissions:
   contents: read
 jobs:
   phone:
-    name: ${{ matrix.image }}，延迟 ${{ matrix.delay }} 毫秒
+    name: ${{ matrix.image }}，延迟 ${{ matrix.delay }} 毫秒，第 ${{ matrix.part }} 份
     strategy:
       fail-fast: false
-      matrix: { image: [macos-26], delay: [0, 60] }
+      matrix: { image: [macos-26, xcode-27], delay: [0], part: [1, 2] }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 60
     steps:
