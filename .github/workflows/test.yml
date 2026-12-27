@@ -11,10 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { image: macos-26, delay: 0, part: 1, variants: 'E' }
+          - { image: macos-26, delay: 0, part: 2, variants: 'E' }
+          - { image: macos-26, delay: 0, part: 3, variants: 'E' }
           - { image: xcode-27, delay: 0, part: 1, variants: 'E' }
           - { image: xcode-27, delay: 0, part: 2, variants: 'E' }
+          - { image: xcode-27, delay: 0, part: 3, variants: 'E' }
+          - { image: xcode-27, delay: 0, part: 4, variants: 'E' }
     runs-on: ${{ matrix.image }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
         with: { persist-credentials: false }
@@ -22,7 +27,7 @@ jobs:
         with: { node-version: 26 }
       - run: brew install --quiet xcodegen
       - run: node test/run.mjs
-        env: { DELAY: '${{ matrix.delay }}', EACH: 8, VARIANTS: '${{ matrix.variants }}', MINUTES: 20, META: '${{ matrix.meta }}' }
+        env: { DELAY: '${{ matrix.delay }}', EACH: 30, VARIANTS: '${{ matrix.variants }}', MINUTES: 45, META: '${{ matrix.meta }}' }
       - name: 截图（缩小后写进日志）
         if: always()
         run: |
