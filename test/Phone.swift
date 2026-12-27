@@ -47,6 +47,34 @@ final class Phone: XCTestCase {
     return out
   }
 
+  // 进主界面之后再做几件平常会做的事，每一步都记下顶栏和正文在屏幕上的位置
+  func walk(_ n: Int, _ variant: String, _ icon: XCUIElement) {
+    let note = web.staticTexts.matching(NSPredicate(format: "label CONTAINS '没有可用的功能'")).firstMatch
+    var moved = false
+    func mark(_ step: String) {
+      guard note.exists else { get("/__step", "\(step):none"); return }
+      let y = Int(note.frame.minY), head = web.buttons.firstMatch.exists ? Int(web.buttons.firstMatch.frame.minY) : -1
+      get("/__step", "\(step):\(y)/\(head)")
+      if abs(y - 140) > 5 && !moved { moved = true; shot("moved-\(variant)-\(step)-\(n)") }
+    }
+    func drag(_ from: Double, _ to: Double) {
+      let a = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from)), b = web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to))
+      a.press(forDuration: 0.05, thenDragTo: b)
+      sleep(1)
+    }
+    mark("main")
+    drag(0.75, 0.35); mark("up")
+    drag(0.35, 0.75); mark("down")
+    XCUIDevice.shared.press(.home); sleep(2); web.activate(); sleep(2); mark("back")
+    drag(0.75, 0.35); mark("back-up")
+    // 已登录，关掉再打开：不经过登录页，也没有键盘
+    web.terminate(); sleep(1); icon.tap()
+    if note.waitForExistence(timeout: 60) { mark("open") }
+    sleep(3); mark("open-3s")
+    drag(0.75, 0.35); mark("open-up")
+    XCUIDevice.shared.press(.home); sleep(2); web.activate(); sleep(2); mark("open-back")
+  }
+
   func testLogin() {
     continueAfterFailure = false
     XCUIDevice.shared.system.open(URL(string: "http://127.0.0.1:8790/")!)
@@ -115,6 +143,7 @@ final class Phone: XCTestCase {
       // 状态栏高 62，顶栏在它下面：网页应当收到 y = 30
       web.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 200, dy: 92)).tap()
       usleep(600_000)
+      if get("/__steps") == "yes" { walk(n, variant, icon) }
       web.terminate()
       sleep(1)
     }
