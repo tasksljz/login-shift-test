@@ -1,5 +1,5 @@
 // 替身服务：只回放登录用到的几个接口的固定应答，不含任何真实后端。邮箱和密码随便填，都会登录成功。
-// 换页方式 A = 原样，B = 换页前先等软键盘收起。由测试程序经 /__next 轮流切换。
+// A = 原样，B = 换页前先等软键盘收起，C、D = 换页后用两种办法让系统的滚动位置重新对上（见 probe.js）。由测试程序经 /__next 轮流切换。
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,7 +9,7 @@ const read = (name) => readFileSync(join(SITE, name));
 const index = JSON.parse(read('index.json')); // 地址 → { file, type, headers }
 const PROBE = readFileSync(join(import.meta.dirname, 'probe.js'));
 
-export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) {
+export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variants = ['A', 'B'] } = {}) {
   const rounds = [];
   const tally = new Map();
   let round = null;
@@ -23,8 +23,8 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40 } = {}) 
     if (pathname === '/__variant') return void res.writeHead(200, { 'cache-control': 'no-store' }).end(round?.variant ?? 'A');
     if (pathname === '/__next') {
       until ||= Date.now() + minutes * 60_000;
-      if (Date.now() > until || (tally.get('A') >= each && tally.get('B') >= each)) return void res.end('stop');
-      round = { variant: rounds.length % 2 ? 'B' : 'A', touch: null, native: null, last: null, log: [] };
+      if (Date.now() > until || variants.every((v) => tally.get(v) >= each)) return void res.end('stop');
+      round = { variant: variants[rounds.length % variants.length], touch: null, native: null, last: null, log: [] };
       rounds.push(round);
       signedIn = false;
       return void res.end(round.variant);

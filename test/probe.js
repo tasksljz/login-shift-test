@@ -4,6 +4,18 @@
   ask.open('GET', '/__variant', false);
   ask.send();
   globalThis.__waitForKeyboard = ask.responseText === 'B';
+  const frame = () => new Promise((ok) => requestAnimationFrame(() => ok()));
+  // 网页以为在顶部、系统的滚动位置却没回来时，再写一次 0 没有变化、传不过去：先挪 1 像素（C），或先把页面撑高再挪（D）
+  const nudge = async () => {
+    const root = document.documentElement;
+    if (ask.responseText === 'D') { root.style.minHeight = '200vh'; root.style.overflow = 'visible'; await frame(); }
+    scrollTo(0, 1);
+    await frame();
+    await frame();
+    send({ mark: `nudge:${scrollY}` });
+    if (ask.responseText === 'D') { root.style.minHeight = ''; root.style.overflow = ''; }
+    scrollTo(0, 0);
+  };
   const send = (o) => { const x = new XMLHttpRequest(); x.open('POST', '/__probe'); x.send(JSON.stringify({ at: Math.round(performance.now()), ...o })); };
   const page = () => document.querySelector('page-login, page-main');
   const read = () => {
@@ -17,7 +29,7 @@
   addEventListener('focusout', () => send({ mark: 'blur' }), true);
   addEventListener('DOMContentLoaded', () => {
     let seen = page()?.localName;
-    new MutationObserver(() => { const name = page()?.localName ?? 'none'; if (name !== seen) { seen = name; send({ mark: `page:${name}` }); } }).observe(document.body, { childList: true });
+    new MutationObserver(() => { const name = page()?.localName ?? 'none'; if (name !== seen) { seen = name; send({ mark: `page:${name}` }); if (name === 'page-main' && 'CD'.includes(ask.responseText)) for (const ms of [600, 1200]) setTimeout(nudge, ms); } }).observe(document.body, { childList: true });
   });
   addEventListener('touchstart', (e) => send({ touch: [Math.round(e.touches[0].clientX), Math.round(e.touches[0].clientY)], now: read() }), { capture: true, passive: true });
 })();

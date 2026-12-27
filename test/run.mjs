@@ -3,9 +3,9 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { start } from './server.mjs';
 
-const { DELAY = 0, EACH = 25, MINUTES = 40 } = process.env;
+const { DELAY = 0, EACH = 25, MINUTES = 40, VARIANTS = 'A,B' } = process.env;
 const run = (cmd, args) => new Promise((ok) => { spawn(cmd, args, { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'] }).on('exit', ok); });
-const { rounds, seen } = await start({ delay: Number(DELAY), each: Number(EACH), minutes: Number(MINUTES) });
+const { rounds, seen } = await start({ delay: Number(DELAY), each: Number(EACH), minutes: Number(MINUTES), variants: VARIANTS.split(',') });
 const { devices } = JSON.parse(execFileSync('xcrun', ['simctl', 'list', 'devices', 'available', '-j'], { encoding: 'utf8' }));
 const phones = Object.entries(devices).filter(([k]) => k.includes('.iOS-')).flatMap(([k, l]) => l.filter((d) => /^iPhone \d+$/.test(d.name)).map((d) => ({ ...d, runtime: k })));
 phones.sort((a, b) => b.runtime.localeCompare(a.runtime, 'en', { numeric: true }) || b.name.localeCompare(a.name, 'en', { numeric: true }));
@@ -31,13 +31,13 @@ rounds.forEach((r, i) => {
   const at = (m) => r.log.find((l) => l.mark === m)?.at;
   const enter = r.log.findLast((l) => l.mark === 'enter')?.at;
   const after = r.log.filter((l) => l.now && !l.touch && l.at >= enter).map((l) => [l.at - enter, l.now.page?.slice(5), l.now.scrollY, l.now.innerHeight, l.now.vvHeight, l.now.vvOffsetTop, l.now.top].join('/'));
-  console.log(`ROUND ${i + 1} ${r.variant} native=${JSON.stringify(r.native)} touch=${r.touch?.touch} removed=${at('page:none') - enter} main=${at('page:page-main') - enter} last=${JSON.stringify(r.last)} after=${after.join(' ')}`);
+  console.log(`ROUND ${i + 1} ${r.variant} native=${JSON.stringify(r.native)} touch=${r.touch?.touch} removed=${at('page:none') - enter} main=${at('page:page-main') - enter} last=${JSON.stringify(r.last)} nudge=${r.log.filter((l) => /^nudge/.test(l.mark)).map((l) => l.mark.slice(6))} after=${after.join(' ')}`);
 });
 // 正常时的位置取多数：文字的纵坐标、网页收到的触摸坐标
 const usual = (list) => { const n = {}; for (const v of list) n[v] = (n[v] ?? 0) + 1; return Number(Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]); };
-const textY = usual(done.map((r) => r.native.textY));
+const textY = 140; // 没有错位时说明文字的纵坐标
 console.log(`USUAL textY=${textY} touchY=${usual(done.filter((r) => r.touch).map((r) => r.touch.touch[1]))}`);
-for (const v of ['A', 'B']) {
+for (const v of VARIANTS.split(',')) {
   const mine = done.filter((r) => r.variant === v);
   const count = (f) => mine.filter(f).length;
   console.log(`RESULT ${v} delay=${DELAY} logins=${mine.length} scrollbar100=${count((r) => r.native.bar.includes('100%'))} textMoved=${count((r) => Math.abs(r.native.textY - textY) > 5)} touchMoved=${count((r) => r.touch && Math.abs(r.touch.touch[1] - 30) > 10)} noTouch=${count((r) => !r.touch)} pageMoved=${count((r) => r.last && (r.last.scrollY || r.last.vvOffsetTop || r.last.top))}`);

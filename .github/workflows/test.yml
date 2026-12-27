@@ -9,7 +9,12 @@ jobs:
     name: ${{ matrix.image }}，延迟 ${{ matrix.delay }} 毫秒，第 ${{ matrix.part }} 份
     strategy:
       fail-fast: false
-      matrix: { image: [macos-26, xcode-27], delay: [0], part: [1, 2] }
+      matrix:
+        include:
+          - { image: macos-26, delay: 0, part: 1, variants: 'A,C,D' }
+          - { image: macos-26, delay: 0, part: 2, variants: 'A,C,D' }
+          - { image: xcode-27, delay: 0, part: 1, variants: 'A' }
+          - { image: xcode-27, delay: 0, part: 2, variants: 'A' }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 60
     steps:
@@ -19,7 +24,7 @@ jobs:
         with: { node-version: 26 }
       - run: brew install --quiet xcodegen
       - run: node test/run.mjs
-        env: { DELAY: '${{ matrix.delay }}', EACH: 12, MINUTES: 20 }
+        env: { DELAY: '${{ matrix.delay }}', EACH: 8, VARIANTS: '${{ matrix.variants }}', MINUTES: 20 }
       - name: 截图（缩小后写进日志）
         if: always()
         run: |
