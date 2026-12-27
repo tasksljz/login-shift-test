@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: xcode-27, delay: 0, part: 1, variants: 'A', steps: 'yes', submit: 'button' }
-          - { image: xcode-27, delay: 150, part: 2, variants: 'A', steps: 'yes', submit: 'button' }
+          - { image: xcode-27, delay: 0, part: 1, variants: 'A', steps: 'reopen' }
+          - { image: xcode-27, delay: 150, part: 2, variants: 'A', steps: 'reopen' }
     runs-on: ${{ matrix.image }}
     timeout-minutes: 90
     steps:

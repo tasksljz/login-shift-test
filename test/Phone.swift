@@ -63,6 +63,15 @@ final class Phone: XCTestCase {
       sleep(1)
     }
     mark("main")
+    if get("/__steps") == "reopen" {
+      // 记住登录状态，反复关掉再打开：不经过登录页，没有键盘
+      for i in 1...20 {
+        web.terminate(); sleep(1); icon.tap()
+        if note.waitForExistence(timeout: 60) { mark("open\(i)") }
+        sleep(2); mark("later\(i)")
+      }
+      return
+    }
     drag(0.75, 0.35); mark("up")
     drag(0.35, 0.75); mark("down")
     XCUIDevice.shared.press(.home); sleep(2); web.activate(); sleep(2); mark("back")
@@ -147,7 +156,7 @@ final class Phone: XCTestCase {
       // 状态栏高 62，顶栏在它下面：网页应当收到 y = 30
       web.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 200, dy: 92)).tap()
       usleep(600_000)
-      if get("/__steps") == "yes" { walk(n, variant, icon) }
+      if get("/__steps") != "no" { walk(n, variant, icon) }
       web.terminate()
       sleep(1)
     }

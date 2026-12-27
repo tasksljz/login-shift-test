@@ -36,8 +36,8 @@ export function start({ port = 8790, delay = 0, each = 25, minutes = 40, variant
       return void res.end(round.variant);
     }
     if (pathname === '/__submit') return void res.end(process.env.SUBMIT || 'return');
-    if (pathname === '/__steps') return void res.end(process.env.STEPS ? 'yes' : 'no');
-    if (pathname === '/__step') { (round.steps ??= []).push(searchParams.get('v')); return void res.end(); }
+    if (pathname === '/__steps') return void res.end(process.env.STEPS || 'no');
+    if (pathname === '/__step') { const l = round.last ?? {}; (round.steps ??= []).push(`${searchParams.get('v')}[${l.scrollY},${l.vvOffsetTop},${l.innerHeight},${l.docHeight}]`); return void res.end(); }
     if (pathname === '/__native') {
       round.native = JSON.parse(searchParams.get('v'));
       tally.set(round.variant, (tally.get(round.variant) ?? 0) + 1);
