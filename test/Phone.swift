@@ -95,11 +95,9 @@ final class Phone: XCTestCase {
       let pass = web.secureTextFields.firstMatch
       guard mail.waitForExistence(timeout: 90) else { shot("no-login-\(n)"); web.terminate(); sleep(2); continue }
       sleep(1)
-      // 机器慢时第一下可能没点上：键盘没出来就再点
-      var typing = false
-      for _ in 0..<5 where !typing { mail.tap(); typing = web.keyboards.firstMatch.waitForExistence(timeout: 6) }
-      guard typing else { shot("no-keyboard-\(n)"); web.terminate(); sleep(2); continue }
-      usleep(500_000)
+      // 第二次打开起系统常常查不到键盘（画面上其实有）：只等一下，不据此跳过
+      mail.tap()
+      _ = web.keyboards.firstMatch.waitForExistence(timeout: 5)
       mail.typeText("test@example.com")
       pass.tap()
       usleep(700_000)
